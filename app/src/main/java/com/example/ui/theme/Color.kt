@@ -1,0 +1,216 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// ---------------------------------------------------------------------------
+// 1. COBALT BLUE (ASAP Default) — Crisp Alabaster + Electric Cobalt + Amber
+// ---------------------------------------------------------------------------
+val CobaltPrimary = Color(0xFF1D4ED8)
+val OnCobaltPrimary = Color(0xFFFFFFFF)
+val CobaltContainer = Color(0xFFDBEAFE)
+val OnCobaltContainer = Color(0xFF1E3A8A)
+
+val IndigoSecondary = Color(0xFF4F46E5)
+val OnIndigoSecondary = Color(0xFFFFFFFF)
+val IndigoContainer = Color(0xFFE0E7FF)
+val OnIndigoContainer = Color(0xFF312E81)
+
+val AmberTertiary = Color(0xFFD97706)
+val OnAmberTertiary = Color(0xFFFFFFFF)
+val AmberContainer = Color(0xFFFEF3C7)
+val OnAmberContainer = Color(0xFF78350F)
+
+val LightBackground = Color(0xFFF6F8FC)
+val LightSurface = Color(0xFFFFFFFF)
+val LightSurfaceVariant = Color(0xFFEBF0F9)
+val LightSurfaceContainer = Color(0xFFF1F5FD)
+val LightOnSurface = Color(0xFF0F172A)
+val LightOnSurfaceVariant = Color(0xFF475569)
+val LightOutline = Color(0xFFCBD5E1)
+val LightOutlineVariant = Color(0xFFE2E8F0)
+
+val ErrorLight = Color(0xFFDC2626)
+val OnErrorLight = Color(0xFFFFFFFF)
+val ErrorContainerLight = Color(0xFFFEE2E2)
+val OnErrorContainerLight = Color(0xFF7F1D1D)
+
+val SkyPrimaryDark = Color(0xFF60A5FA)
+val OnSkyPrimaryDark = Color(0xFF08204A)
+val SkyContainerDark = Color(0xFF1E3A8A)
+val OnSkyContainerDark = Color(0xFFDBEAFE)
+
+val IndigoSecondaryDark = Color(0xFFA5B4FC)
+val OnIndigoSecondaryDark = Color(0xFF1E1B4B)
+val IndigoContainerDark = Color(0xFF312E81)
+val OnIndigoContainerDark = Color(0xFFE0E7FF)
+
+val AmberTertiaryDark = Color(0xFFFBBF24)
+val OnAmberTertiaryDark = Color(0xFF451A03)
+val AmberContainerDark = Color(0xFF78350F)
+val OnAmberContainerDark = Color(0xFFFEF3C7)
+
+val DarkBackground = Color(0xFF0B1120)
+val DarkSurface = Color(0xFF111A2E)
+val DarkSurfaceVariant = Color(0xFF1B2740)
+val DarkSurfaceContainer = Color(0xFF162036)
+val DarkOnSurface = Color(0xFFF1F5F9)
+val DarkOnSurfaceVariant = Color(0xFF94A3B8)
+val DarkOutline = Color(0xFF334155)
+val DarkOutlineVariant = Color(0xFF1E293B)
+
+val ErrorDark = Color(0xFFF87171)
+val OnErrorDark = Color(0xFF450A0A)
+val ErrorContainerDark = Color(0xFF7F1D1D)
+val OnErrorContainerDark = Color(0xFFFECACA)
+
+// ---------------------------------------------------------------------------
+// 2. EMERALD FOREST — Botanical Jade + Deep Pine + Warm Honey
+// ---------------------------------------------------------------------------
+val EmeraldPrimary = Color(0xFF047857)
+val EmeraldContainer = Color(0xFFD1FAE5)
+val OnEmeraldContainer = Color(0xFF064E3B)
+val EmeraldSecondary = Color(0xFF0F766E)
+val EmeraldSecondaryContainer = Color(0xFFCCFBF1)
+val OnEmeraldSecondaryContainer = Color(0xFF134E4A)
+val EmeraldLightBg = Color(0xFFF3FAF7)
+val EmeraldLightSurfaceVariant = Color(0xFFE4F4ED)
+val EmeraldLightSurfaceContainer = Color(0xFFECF8F2)
+
+val EmeraldPrimaryDark = Color(0xFF34D399)
+val OnEmeraldPrimaryDark = Color(0xFF022C22)
+val EmeraldContainerDark = Color(0xFF065F46)
+val OnEmeraldContainerDark = Color(0xFFD1FAE5)
+val EmeraldSecondaryDark = Color(0xFF5EEAD4)
+val OnEmeraldSecondaryDark = Color(0xFF042F2E)
+val EmeraldSecondaryContainerDark = Color(0xFF115E59)
+val OnEmeraldSecondaryContainerDark = Color(0xFFCCFBF1)
+val EmeraldDarkBg = Color(0xFF071612)
+val EmeraldDarkSurface = Color(0xFF0E211B)
+val EmeraldDarkSurfaceVariant = Color(0xFF17332A)
+val EmeraldDarkSurfaceContainer = Color(0xFF122922)
+
+// ---------------------------------------------------------------------------
+// 3. ROYAL AMETHYST — Vivid Violet + Plum Orchid + Warm Peach
+// ---------------------------------------------------------------------------
+val VioletPrimary = Color(0xFF6D28D9)
+val VioletContainer = Color(0xFFEDE9FE)
+val OnVioletContainer = Color(0xFF4C1D95)
+val VioletSecondary = Color(0xFF9333EA)
+val VioletSecondaryContainer = Color(0xFFF3E8FF)
+val OnVioletSecondaryContainer = Color(0xFF581C87)
+val VioletTertiary = Color(0xFFEA580C)
+val VioletTertiaryContainer = Color(0xFFFFEDD5)
+val OnVioletTertiaryContainer = Color(0xFF7C2D12)
+val VioletLightBg = Color(0xFFF9F7FE)
+val VioletLightSurfaceVariant = Color(0xFFF0EBFC)
+val VioletLightSurfaceContainer = Color(0xFFF5F1FD)
+
+val VioletPrimaryDark = Color(0xFFA78BFA)
+val OnVioletPrimaryDark = Color(0xFF2E1065)
+val VioletContainerDark = Color(0xFF5B21B6)
+val OnVioletContainerDark = Color(0xFFEDE9FE)
+val VioletSecondaryDark = Color(0xFFD8B4FE)
+val OnVioletSecondaryDark = Color(0xFF3B0764)
+val VioletSecondaryContainerDark = Color(0xFF6B21A8)
+val OnVioletSecondaryContainerDark = Color(0xFFF3E8FF)
+val VioletTertiaryDark = Color(0xFFFB923C)
+val OnVioletTertiaryDark = Color(0xFF431407)
+val VioletTertiaryContainerDark = Color(0xFF9A3412)
+val OnVioletTertiaryContainerDark = Color(0xFFFFEDD5)
+val VioletDarkBg = Color(0xFF0F0B1A)
+val VioletDarkSurface = Color(0xFF181229)
+val VioletDarkSurfaceVariant = Color(0xFF251D3D)
+val VioletDarkSurfaceContainer = Color(0xFF1E1733)
+
+// ---------------------------------------------------------------------------
+// 4. CRIMSON ROSE — Ruby Crimson + Berry Pink + Warm Gold
+// ---------------------------------------------------------------------------
+val RosePrimary = Color(0xFFBE123C)
+val RoseContainer = Color(0xFFFFE4E6)
+val OnRoseContainer = Color(0xFF881337)
+val RoseSecondary = Color(0xFFDB2777)
+val RoseSecondaryContainer = Color(0xFFFCE7F3)
+val OnRoseSecondaryContainer = Color(0xFF831843)
+val RoseLightBg = Color(0xFFFEF7F8)
+val RoseLightSurfaceVariant = Color(0xFFFCEBEF)
+val RoseLightSurfaceContainer = Color(0xFFFDF1F3)
+
+val RosePrimaryDark = Color(0xFFFB7185)
+val OnRosePrimaryDark = Color(0xFF4C0519)
+val RoseContainerDark = Color(0xFF9F1239)
+val OnRoseContainerDark = Color(0xFFFFE4E6)
+val RoseSecondaryDark = Color(0xFFF472B6)
+val OnRoseSecondaryDark = Color(0xFF500724)
+val RoseSecondaryContainerDark = Color(0xFF9D174D)
+val OnRoseSecondaryContainerDark = Color(0xFFFCE7F3)
+val RoseDarkBg = Color(0xFF180A10)
+val RoseDarkSurface = Color(0xFF241019)
+val RoseDarkSurfaceVariant = Color(0xFF361926)
+val RoseDarkSurfaceContainer = Color(0xFF2C141F)
+
+// ---------------------------------------------------------------------------
+// 5. SUNSET TERRACOTTA — Warm Burnt Orange + Cinnamon + Deep Teal
+// ---------------------------------------------------------------------------
+val SunsetPrimary = Color(0xFFC2410C)
+val SunsetContainer = Color(0xFFFFEDD5)
+val OnSunsetContainer = Color(0xFF7C2D12)
+val SunsetSecondary = Color(0xFFB45309)
+val SunsetSecondaryContainer = Color(0xFFFEF3C7)
+val OnSunsetSecondaryContainer = Color(0xFF78350F)
+val SunsetTertiary = Color(0xFF0D9488)
+val SunsetTertiaryContainer = Color(0xFFCCFBF1)
+val OnSunsetTertiaryContainer = Color(0xFF115E59)
+val SunsetLightBg = Color(0xFFFEF9F5)
+val SunsetLightSurfaceVariant = Color(0xFFFAEFE6)
+val SunsetLightSurfaceContainer = Color(0xFFFDF4EC)
+
+val SunsetPrimaryDark = Color(0xFFFB923C)
+val OnSunsetPrimaryDark = Color(0xFF431407)
+val SunsetContainerDark = Color(0xFF9A3412)
+val OnSunsetContainerDark = Color(0xFFFFEDD5)
+val SunsetSecondaryDark = Color(0xFFFBBF24)
+val OnSunsetSecondaryDark = Color(0xFF451A03)
+val SunsetSecondaryContainerDark = Color(0xFF92400E)
+val OnSunsetSecondaryContainerDark = Color(0xFFFEF3C7)
+val SunsetTertiaryDark = Color(0xFF2DD4BF)
+val OnSunsetTertiaryDark = Color(0xFF042F2E)
+val SunsetTertiaryContainerDark = Color(0xFF115E59)
+val OnSunsetTertiaryContainerDark = Color(0xFFCCFBF1)
+val SunsetDarkBg = Color(0xFF180E08)
+val SunsetDarkSurface = Color(0xFF24160E)
+val SunsetDarkSurfaceVariant = Color(0xFF362216)
+val SunsetDarkSurfaceContainer = Color(0xFF2B1B11)
+
+// ---------------------------------------------------------------------------
+// 6. OCEAN TEAL — Deep Cerulean Cyan + Aqua Slate + Sunburst Gold
+// ---------------------------------------------------------------------------
+val OceanPrimary = Color(0xFF0E7490)
+val OceanContainer = Color(0xFFCFFAFE)
+val OnOceanContainer = Color(0xFF164E63)
+val OceanSecondary = Color(0xFF0284C7)
+val OceanSecondaryContainer = Color(0xFFE0F2FE)
+val OnOceanSecondaryContainer = Color(0xFF0C4A6E)
+val OceanLightBg = Color(0xFFF3FAFC)
+val OceanLightSurfaceVariant = Color(0xFFE4F4F8)
+val OceanLightSurfaceContainer = Color(0xFFECF7FA)
+
+val OceanPrimaryDark = Color(0xFF22D3EE)
+val OnOceanPrimaryDark = Color(0xFF083344)
+val OceanContainerDark = Color(0xFF155E75)
+val OnOceanContainerDark = Color(0xFFCFFAFE)
+val OceanSecondaryDark = Color(0xFF38BDF8)
+val OnOceanSecondaryDark = Color(0xFF082F49)
+val OceanSecondaryContainerDark = Color(0xFF075985)
+val OnOceanSecondaryContainerDark = Color(0xFFE0F2FE)
+val OceanDarkBg = Color(0xFF071318)
+val OceanDarkSurface = Color(0xFF0E1E26)
+val OceanDarkSurfaceVariant = Color(0xFF172E3A)
+val OceanDarkSurfaceContainer = Color(0xFF122530)
+
+// Semantic Accents (Status & Analytics)
+val EmeraldSuccess = Color(0xFF10B981)
+val EmeraldSuccessContainer = Color(0xFFD1FAE5)
+val EmeraldSuccessContainerDark = Color(0xFF064E3B)
+val CyanSpark = Color(0xFF06B6D4)
+val GoldStreak = Color(0xFFF59E0B)
+val CrimsonUrgent = Color(0xFFEF4444)

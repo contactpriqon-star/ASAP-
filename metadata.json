@@ -1,0 +1,6 @@
+{
+  "name": "ASAP",
+  "description": "Exam preparation hub with instant study partners, application credential vault, deadline alerts, Google Calendar sync, Firestore cloud backup, AI answer key analysis, and multi-format PDF reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

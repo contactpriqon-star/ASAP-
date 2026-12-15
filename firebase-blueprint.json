@@ -1,0 +1,405 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private aspirant profile, study streak, and cloud backup metadata",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "displayName": { "type": "string", "description": "Aspirant display name" },
+        "email": { "type": "string", "description": "Private Google email address" },
+        "targetExam": { "type": "string", "description": "Primary target competitive exam" },
+        "dailyGoalMinutes": { "type": "integer", "description": "Daily study target in minutes" },
+        "streakDays": { "type": "integer", "description": "Consecutive active study days" },
+        "lastBackupEpochMs": { "type": "integer", "description": "Last manual cloud backup timestamp in epoch milliseconds" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" }
+      },
+      "required": ["userId", "displayName", "targetExam", "dailyGoalMinutes", "streakDays", "createdAt", "updatedAt"]
+    },
+    "ExamApplication": {
+      "title": "ExamApplication",
+      "description": "Saved applied exam form with credential vault, status milestones, dates, and attachments",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "examName": { "type": "string", "description": "Exam title" },
+        "conductingBody": { "type": "string", "description": "Organizing board or commission" },
+        "category": { "type": "string", "enum": ["UPSC", "SSC", "BANKING", "ENGINEERING", "MEDICAL", "STATE_PSC", "DEFENCE", "OTHER"] },
+        "applicationNumber": { "type": "string", "description": "Saved application or registration ID" },
+        "loginPassword": { "type": "string", "description": "Saved portal password (owner-private)" },
+        "portalUrl": { "type": "string", "description": "Official exam application portal URL" },
+        "status": { "type": "string", "enum": ["DRAFT", "APPLIED", "ADMIT_CARD_OUT", "EXAM_COMPLETED", "ANSWER_KEY_OUT", "RESULT_DECLARED"] },
+        "lastDateEpochMs": { "type": "integer", "description": "Last date to apply in epoch milliseconds (0 if unset)" },
+        "admitCardDateEpochMs": { "type": "integer", "description": "Admit card release date in epoch milliseconds (0 if unset)" },
+        "examDateEpochMs": { "type": "integer", "description": "Exam date in epoch milliseconds (0 if unset)" },
+        "resultDateEpochMs": { "type": "integer", "description": "Expected or actual result date in epoch milliseconds (0 if unset)" },
+        "answerKeyNotes": { "type": "string", "description": "Saved answer key notes or link" },
+        "resultSummary": { "type": "string", "description": "Saved result status or remarks" },
+        "scoreObtained": { "type": "number", "description": "Marks obtained" },
+        "totalMarks": { "type": "number", "description": "Maximum marks" },
+        "percentile": { "type": "number", "description": "Percentile or accuracy percentage" },
+        "questionPaperTitle": { "type": "string", "description": "Attached question paper PDF filename" },
+        "questionPaperUri": { "type": "string", "description": "Local SAF document URI for attached question paper PDF" },
+        "admitCardTitle": { "type": "string", "description": "Attached admit card PDF filename" },
+        "admitCardUri": { "type": "string", "description": "Local SAF document URI for attached admit card PDF" },
+        "notes": { "type": "string", "description": "Personal preparation notes" },
+        "alertsEnabled": { "type": "boolean", "description": "Whether automated deadline notifications are enabled" },
+        "calendarSynced": { "type": "boolean", "description": "Whether dates have been pushed to Google Calendar" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" }
+      },
+      "required": [
+        "userId", "examName", "conductingBody", "category", "applicationNumber", "loginPassword",
+        "portalUrl", "status", "lastDateEpochMs", "admitCardDateEpochMs", "examDateEpochMs",
+        "resultDateEpochMs", "answerKeyNotes", "resultSummary", "scoreObtained", "totalMarks",
+        "percentile", "questionPaperTitle", "questionPaperUri", "admitCardTitle", "admitCardUri",
+        "notes", "alertsEnabled", "calendarSynced", "createdAt", "updatedAt"
+      ]
+    },
+    "AnswerKeyAnalysis": {
+      "title": "AnswerKeyAnalysis",
+      "description": "AI answer key evaluation with weak topics, wrong questions, and practice questions",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "applicationId": { "type": "string", "description": "Optional linked ExamApplication document ID" },
+        "examTitle": { "type": "string", "description": "Name of analyzed exam or mock test" },
+        "examDateEpochMs": { "type": "integer", "description": "Exam attempt date in epoch milliseconds" },
+        "positiveMark": { "type": "number", "description": "Marks awarded per correct answer" },
+        "negativeMark": { "type": "number", "description": "Marks deducted per wrong answer" },
+        "totalQuestions": { "type": "integer", "description": "Total questions evaluated" },
+        "correctCount": { "type": "integer", "description": "Correctly answered questions" },
+        "wrongCount": { "type": "integer", "description": "Incorrectly answered questions" },
+        "unattemptedCount": { "type": "integer", "description": "Skipped questions" },
+        "scoreObtained": { "type": "number", "description": "Net calculated score" },
+        "maxScore": { "type": "number", "description": "Maximum possible score" },
+        "accuracyPercent": { "type": "number", "description": "Accuracy percentage (0 to 100)" },
+        "summary": { "type": "string", "description": "AI executive performance summary" },
+        "weakTopics": { "type": "array", "description": "List of weak topic maps with accuracy and recommendations" },
+        "wrongQuestions": { "type": "array", "description": "List of wrong question review maps with answers and explanations" },
+        "practiceQuestions": { "type": "array", "description": "AI-generated targeted practice question maps" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" }
+      },
+      "required": [
+        "userId", "applicationId", "examTitle", "examDateEpochMs", "positiveMark", "negativeMark",
+        "totalQuestions", "correctCount", "wrongCount", "unattemptedCount", "scoreObtained",
+        "maxScore", "accuracyPercent", "summary", "weakTopics", "wrongQuestions",
+        "practiceQuestions", "createdAt", "updatedAt"
+      ]
+    },
+    "StudyProfile": {
+      "title": "StudyProfile",
+      "description": "Public zero-PII study partner availability card for instant matching",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID matching document ID" },
+        "displayName": { "type": "string", "description": "Public aspirant handle or first name" },
+        "targetExam": { "type": "string", "description": "Target exam name" },
+        "currentSubject": { "type": "string", "description": "Topic currently being studied" },
+        "studyMode": { "type": "string", "enum": ["POMODORO", "MOCK_REVIEW", "DOUBT_SOLVING", "ACCOUNTABILITY"] },
+        "availabilityStatus": { "type": "string", "enum": ["ONLINE", "IN_SESSION", "OFFLINE"] },
+        "bio": { "type": "string", "description": "Short study goal bio (no PII)" },
+        "streakDays": { "type": "integer", "description": "Current study streak days" },
+        "publicVisible": { "type": "boolean", "description": "Whether discoverable by other aspirants" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" }
+      },
+      "required": [
+        "userId", "displayName", "targetExam", "currentSubject", "studyMode",
+        "availabilityStatus", "bio", "streakDays", "publicVisible", "createdAt", "updatedAt"
+      ]
+    },
+    "StudyRoom": {
+      "title": "StudyRoom",
+      "description": "Real-time collaborative study session room between matched aspirants",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string", "description": "Creator Firebase Auth UID" },
+        "roomTitle": { "type": "string", "description": "Session room title" },
+        "targetExam": { "type": "string", "description": "Shared target exam" },
+        "currentTopic": { "type": "string", "description": "Active focus topic" },
+        "memberUids": { "type": "array", "description": "Bounded list of participant UIDs (max 10)" },
+        "memberNames": { "type": "array", "description": "Bounded list of participant display names (max 10)" },
+        "roomStatus": { "type": "string", "enum": ["ACTIVE", "ENDED"] },
+        "focusMinutes": { "type": "integer", "description": "Pomodoro focus duration in minutes" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" }
+      },
+      "required": [
+        "creatorId", "roomTitle", "targetExam", "currentTopic", "memberUids",
+        "memberNames", "roomStatus", "focusMinutes", "createdAt", "updatedAt"
+      ]
+    },
+    "StudyMessage": {
+      "title": "StudyMessage",
+      "description": "Real-time chat or checkpoint message inside a study room",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "description": "Parent study room ID" },
+        "senderId": { "type": "string", "description": "Sender Firebase Auth UID" },
+        "senderName": { "type": "string", "description": "Sender display name" },
+        "text": { "type": "string", "description": "Message body" },
+        "messageType": { "type": "string", "enum": ["CHAT", "CHECKPOINT", "QUIZ_PROMPT"] },
+        "memberUids": { "type": "array", "description": "Denormalized member UIDs from parent room for flat rule evaluation" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" }
+      },
+      "required": ["roomId", "senderId", "senderName", "text", "messageType", "memberUids", "createdAt"]
+    },
+    "StudyResource": {
+      "title": "StudyResource",
+      "description": "Shared study note, formula sheet, or vetted HTTPS resource inside a study room",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "description": "Parent study room ID" },
+        "senderId": { "type": "string", "description": "Contributor Firebase Auth UID" },
+        "senderName": { "type": "string", "description": "Contributor display name" },
+        "title": { "type": "string", "description": "Resource title" },
+        "resourceType": { "type": "string", "enum": ["NOTE", "LINK", "PDF_LINK", "FORMULA", "MOCK_TIP"] },
+        "contentOrUrl": { "type": "string", "description": "Study note text, formula, or HTTPS link" },
+        "memberUids": { "type": "array", "description": "Denormalized member UIDs from parent room for flat rule evaluation" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())" }
+      },
+      "required": ["roomId", "senderId", "senderName", "title", "resourceType", "contentOrUrl", "memberUids", "createdAt"]
+    },
+    "SyllabusChapter": {
+      "title": "SyllabusChapter",
+      "description": "Chapter-wise exam syllabus checklist item tracking completion and revision status",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "examName": { "type": "string", "description": "Target exam name" },
+        "subject": { "type": "string", "description": "Subject or paper name" },
+        "chapterTitle": { "type": "string", "description": "Chapter or syllabus unit title" },
+        "status": { "type": "string", "enum": ["NOT_STARTED", "IN_PROGRESS", "COMPLETED", "REVISED"] },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "notes": { "type": "string", "description": "Optional chapter notes" },
+        "completed": { "type": "boolean", "description": "Whether chapter is completed or revised" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "examName", "subject", "chapterTitle", "status", "priority", "notes", "completed", "createdAt", "updatedAt"]
+    },
+    "FlashcardDeck": {
+      "title": "FlashcardDeck",
+      "description": "AI-generated study flashcard deck with interactive flip cards and mastery tracking",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "title": { "type": "string", "description": "Deck title" },
+        "subject": { "type": "string", "description": "Subject or exam tag" },
+        "sourceSnippet": { "type": "string", "description": "Short excerpt of source study notes" },
+        "cards": { "type": "array", "description": "Bounded list of up to 30 flashcard maps" },
+        "masteredCount": { "type": "integer", "description": "Number of mastered cards in this deck" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "sourceSnippet", "cards", "masteredCount", "createdAt", "updatedAt"]
+    },
+    "MockTestAttempt": {
+      "title": "MockTestAttempt",
+      "description": "Completed timed mock test result with instant score and topic-wise breakdown",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "examTitle": { "type": "string", "description": "Exam title" },
+        "topics": { "type": "string", "description": "Covered topics" },
+        "durationSeconds": { "type": "integer", "description": "Allocated duration in seconds" },
+        "timeTakenSeconds": { "type": "integer", "description": "Elapsed time taken in seconds" },
+        "positiveMark": { "type": "number" },
+        "negativeMark": { "type": "number" },
+        "totalQuestions": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "unattemptedCount": { "type": "integer" },
+        "scoreObtained": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "accuracyPercent": { "type": "number" },
+        "topicBreakdowns": { "type": "array", "description": "Topic-level score breakdown maps" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "examTitle", "topics", "durationSeconds", "timeTakenSeconds",
+        "positiveMark", "negativeMark", "totalQuestions", "correctCount", "wrongCount",
+        "unattemptedCount", "scoreObtained", "maxScore", "accuracyPercent", "topicBreakdowns",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "UserSubscription": {
+      "title": "UserSubscription",
+      "description": "Signed-in user subscription plan entitlement for Firestore sync, Cloud PDF vault quota, and preloaded App AI credits",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "planTier": { "type": "string", "enum": ["FREE", "PRO", "SCHOLAR"] },
+        "billingCycle": { "type": "string", "enum": ["MONTHLY", "YEARLY"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "CANCELLED"] },
+        "preloadedAiEnabled": { "type": "boolean" },
+        "dailyAiCredits": { "type": "integer" },
+        "monthlyAiCredits": { "type": "integer" },
+        "pdfStorageQuotaMb": { "type": "integer" },
+        "pdfStorageUsedBytes": { "type": "integer" },
+        "renewAtEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "planTier", "billingCycle", "status", "preloadedAiEnabled",
+        "dailyAiCredits", "monthlyAiCredits", "pdfStorageQuotaMb", "pdfStorageUsedBytes",
+        "renewAtEpochMs", "createdAt", "updatedAt"
+      ]
+    },
+    "CloudPdfDocument": {
+      "title": "CloudPdfDocument",
+      "description": "Cloud-backed exam PDF (admit card, question paper, report) stored in the user's owner-private Firestore PDF vault",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["ADMIT_CARD", "QUESTION_PAPER", "ANSWER_KEY", "RESULT_REPORT", "NOTES"] },
+        "examName": { "type": "string" },
+        "sizeBytes": { "type": "integer" },
+        "payloadBase64": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "examName", "sizeBytes", "payloadBase64", "createdAt", "updatedAt"]
+    },
+    "CommunityMockTest": {
+      "title": "CommunityMockTest",
+      "description": "Subscriber-generated timed mock test published to Cloud Firestore and free for all aspirants to attempt",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "creatorPlanTier": { "type": "string", "enum": ["PRO", "SCHOLAR"] },
+        "examCategory": { "type": "string" },
+        "examTitle": { "type": "string" },
+        "topics": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "positiveMark": { "type": "number" },
+        "negativeMark": { "type": "number" },
+        "questionCount": { "type": "integer" },
+        "questions": { "type": "array", "items": { "type": "object" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "creatorId", "creatorName", "creatorPlanTier", "examCategory", "examTitle",
+        "topics", "durationSeconds", "positiveMark", "negativeMark", "questionCount",
+        "questions", "createdAt", "updatedAt"
+      ]
+    },
+    "TestLeaderboardEntry": {
+      "title": "TestLeaderboardEntry",
+      "description": "Per-aspirant score and rank record for a shared community mock test",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string" },
+        "userId": { "type": "string" },
+        "aspirantName": { "type": "string" },
+        "examCategory": { "type": "string" },
+        "scoreObtained": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "accuracyPercent": { "type": "number" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "unattemptedCount": { "type": "integer" },
+        "timeTakenSeconds": { "type": "integer" },
+        "attemptCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "testId", "userId", "aspirantName", "examCategory", "scoreObtained", "maxScore",
+        "accuracyPercent", "correctCount", "wrongCount", "unattemptedCount",
+        "timeTakenSeconds", "attemptCount", "createdAt", "updatedAt"
+      ]
+    },
+    "DailyQuizAttempt": {
+      "title": "DailyQuizAttempt",
+      "description": "Synced daily practice quiz question attempt cached offline in Room and backed up to Firestore",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "questionId": { "type": "string" },
+        "topic": { "type": "string" },
+        "selectedOptionIndex": { "type": "integer" },
+        "answeredCorrectly": { "type": "boolean" },
+        "hintUsed": { "type": "boolean" },
+        "attemptedAtMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "dateKey", "questionId", "topic", "selectedOptionIndex",
+        "answeredCorrectly", "hintUsed", "attemptedAtMs", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-private aspirant profile and cloud backup metadata"
+    },
+    "/users/{userId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/ExamApplication" },
+      "description": "Owner-private applied exam forms, encrypted IDs/passwords, deadlines, and PDF links"
+    },
+    "/users/{userId}/analyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/AnswerKeyAnalysis" },
+      "description": "Owner-private AI answer key analyses, weak topics, wrong questions, and practice sets"
+    },
+    "/users/{userId}/syllabus/{chapterId}": {
+      "schema": { "$ref": "#/entities/SyllabusChapter" },
+      "description": "Owner-private chapter-wise syllabus checklist and completion tracker"
+    },
+    "/users/{userId}/flashcards/{deckId}": {
+      "schema": { "$ref": "#/entities/FlashcardDeck" },
+      "description": "Owner-private AI-generated interactive flashcard decks"
+    },
+    "/users/{userId}/mock_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/MockTestAttempt" },
+      "description": "Owner-private timed mock test scores and topic-wise performance breakdowns"
+    },
+    "/users/{userId}/subscription/{subId}": {
+      "schema": { "$ref": "#/entities/UserSubscription" },
+      "description": "Owner-private subscription plan, preloaded App AI credit quota, and Cloud PDF storage tier"
+    },
+    "/users/{userId}/pdf_vault/{pdfId}": {
+      "schema": { "$ref": "#/entities/CloudPdfDocument" },
+      "description": "Owner-private Cloud PDF Vault storing backed-up exam PDFs against subscription storage quota"
+    },
+    "/users/{userId}/daily_quiz_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/DailyQuizAttempt" },
+      "description": "Owner-private daily practice quiz attempts synced from local Room cache upon reconnection"
+    },
+    "/study_profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/StudyProfile" },
+      "description": "Public zero-PII study partner directory for instant exam study partner matching"
+    },
+    "/study_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/StudyRoom" },
+      "description": "Member-scoped collaborative study rooms"
+    },
+    "/study_rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/StudyMessage" },
+      "description": "Member-scoped study room chat and checkpoint messages"
+    },
+    "/study_rooms/{roomId}/resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/StudyResource" },
+      "description": "Member-scoped shared study notes, formulas, and links inside a study room"
+    },
+    "/community_mock_tests/{testId}": {
+      "schema": { "$ref": "#/entities/CommunityMockTest" },
+      "description": "Subscriber-generated mock test series stored in cloud and free for all aspirants to browse and attempt"
+    },
+    "/community_mock_tests/{testId}/leaderboard/{entryUserId}": {
+      "schema": { "$ref": "#/entities/TestLeaderboardEntry" },
+      "description": "Ranked aspirant scores and accuracy metrics for each shared community mock test"
+    }
+  }
+}
